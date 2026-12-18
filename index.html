@@ -264,89 +264,6 @@ section[id] { scroll-margin-top: 84px; }
 }
 .fan::before { inset: 50% auto auto 50%; background: none; }
 .fan::after { width: min(76%, 396px); border-color: rgba(112, 90, 145, .16); }
-.fan-wrap {
-  position: relative;
-  min-width: 0;
-  --center-phone-width: clamp(190px, 21vw, 262px);
-}
-.fan .phone:nth-child(1) { --pw: var(--center-phone-width); }
-.swallow-flight {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  pointer-events: none;
-}
-.swallow {
-  --perch-y: calc(50% - var(--center-phone-width) * 1.0667 + 8px);
-  position: absolute;
-  left: 6%;
-  top: 26%;
-  width: clamp(42px, 5.3vw, 76px);
-  aspect-ratio: 1.23;
-  opacity: 0;
-  filter: drop-shadow(0 3px 3px #46375155);
-}
-.swallow i { position: absolute; inset: 0; }
-.swallow-body {
-  background: linear-gradient(168deg, #777384 20%, #aaa5b7 48%, #f8f6fc 64%, #c9c5d4 79%);
-  clip-path: polygon(0 66%, 31% 57%, 45% 51%, 63% 46%, 72% 36%, 80% 34%, 90% 39%, 100% 44%, 90% 47%, 83% 56%, 69% 63%, 56% 65%, 37% 66%, 9% 81%, 21% 68%);
-}
-.swallow-wing {
-  transform-origin: 60% 51%;
-}
-.swallow-wing-far {
-  background: linear-gradient(128deg, #eae8f0, #797486 70%);
-  clip-path: polygon(52% 56%, 37% 42%, 32% 21%, 42% 3%, 44% 26%, 54% 37%, 66% 47%);
-}
-.swallow-wing-near {
-  background: linear-gradient(142deg, #fbf9fd 4%, #c5c1d1 40%, #888398 66%, #ddd9e7 84%);
-  clip-path: polygon(63% 49%, 57% 35%, 43% 16%, 16% 2%, 25% 19%, 34% 37%, 42% 51%, 52% 60%);
-}
-.swallow-eye {
-  background: #3b3546;
-  clip-path: circle(1.7% at 82% 41%);
-}
-.swallow-feet { opacity: 0; }
-.swallow-feet::before,
-.swallow-feet::after {
-  content: "";
-  position: absolute;
-  top: 61%;
-  left: 58%;
-  width: 7%;
-  height: 14%;
-  border: solid #777384;
-  border-width: 0 0 1px 1px;
-  transform: skewX(-14deg);
-}
-.swallow-feet::after { left: 65%; }
-.is-flying .swallow { animation: swallow-cross 6.4s .35s ease-in-out both; }
-.is-flying .swallow-wing-near { animation: swallow-beat 6.4s .35s linear both; }
-.is-flying .swallow-wing-far { animation: swallow-beat-far 6.4s .35s linear both; }
-.is-flying .swallow-feet { animation: swallow-touchdown 6.4s .35s linear both; }
-@keyframes swallow-touchdown {
-  0%, 37%, 64%, 100% { opacity: 0; }
-  40%, 61% { opacity: 1; }
-}
-@keyframes swallow-cross {
-  0% { opacity: 0; left: 6%; top: 26%; transform: translate(-55%, -88%) rotate(-18deg); }
-  10% { opacity: 1; left: 16%; top: 20%; transform: translate(-55%, -88%) rotate(-16deg); }
-  25% { opacity: 1; left: 35%; top: 6%; transform: translate(-55%, -88%) rotate(-8deg); }
-  40%, 61% { opacity: 1; left: 58%; top: var(--perch-y); transform: translate(-55%, -88%) rotate(9deg); }
-  76% { opacity: 1; left: 72%; top: 5%; transform: translate(-55%, -88%) rotate(-19deg); }
-  89% { opacity: .8; left: 84%; top: 0; transform: translate(-55%, -88%) rotate(-22deg); }
-  100% { opacity: 0; left: 91%; top: -3%; transform: translate(-55%, -88%) rotate(-23deg); }
-}
-@keyframes swallow-beat {
-  0%, 16%, 31%, 68%, 83%, 100% { transform: scaleY(1); }
-  8%, 23%, 60%, 76%, 91% { transform: scaleY(-.74); }
-  40%, 57% { transform: rotate(-15deg) scale(.8, .26); }
-}
-@keyframes swallow-beat-far {
-  0%, 16%, 31%, 68%, 83%, 100% { transform: scaleY(.9); }
-  8%, 23%, 60%, 76%, 91% { transform: scaleY(-.52); }
-  40%, 57% { transform: rotate(-7deg) scaleY(.26); }
-}
 .phone {
   background: linear-gradient(130deg, #f9f9fb, #b2b4c1 43%, #e9e9ef 69%, #9b9dad);
   box-shadow:
@@ -466,7 +383,7 @@ section[id] { scroll-margin-top: 84px; }
   .hero::before { inset-inline: 0; }
 }
 @media (min-width: 960px) {
-  .fan-wrap { --center-phone-width: clamp(192px, 19vw, 232px); }
+  .fan .phone:nth-child(1) { --pw: clamp(192px, 19vw, 232px); }
   .fan .phone:nth-child(2),
   .fan .phone:nth-child(3) { --pw: clamp(156px, 14vw, 174px); }
 }
@@ -477,7 +394,6 @@ section[id] { scroll-margin-top: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .swallow-flight { display: none; }
 }
 
 .hero-ornament {
@@ -684,12 +600,7 @@ section#services {
       <div class="cta" data-cta></div>
       <div class="facts" id="facts"></div>
     </div>
-    <div class="fan-wrap">
-      <div class="fan" id="fan" aria-label="Мои работы"></div>
-      <div class="swallow-flight" aria-hidden="true">
-        <div class="swallow"><i class="swallow-feet"></i><i class="swallow-wing swallow-wing-far"></i><i class="swallow-body"></i><i class="swallow-wing swallow-wing-near"></i><i class="swallow-eye"></i></div>
-      </div>
-    </div>
+    <div class="fan" id="fan" aria-label="Мои работы"></div>
   </section>
 
   <div class="section-trim trim-works" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -859,16 +770,6 @@ document.addEventListener('keydown', event => {
     mobileMenu.querySelector('summary').focus();
   }
 });
-
-const flight = document.querySelector('.swallow-flight');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < 0.26) return;
-    flight.classList.add('is-flying');
-    observer.disconnect();
-  }, {threshold: 0.26});
-  observer.observe(flight);
-}
 
 const stack = document.querySelector('.case-stack');
 const moreCases = document.querySelector('#more-cases');
