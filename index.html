@@ -466,7 +466,12 @@ section[id] { scroll-margin-top: 84px; }
   margin-left: clamp(-38px, -4vw, -16px);
   margin-bottom: -10px;
 }
+.case-stack .case:has(.story) .devices { align-self: start; }
 .case-stack .case-text { min-width: 0; }
+.case-stack .story li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
 .case-stack .case-text h3 {
   font-size: clamp(26px, 3.6vw, 50px);
   margin-top: 13px;
