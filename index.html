@@ -612,8 +612,8 @@ section#services {
     cursor: pointer;
     font: 600 13px/1.3 system-ui, sans-serif;
   }
-  .btn.btn-main[data-copy] { background: #294dab; color: #fff; box-shadow: 0 12px 26px -14px #294dab; }
-  .btn.btn-main[data-copy]:hover { background: #203d8a; }
+
+
   .privacy-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .privacy-links a { color: inherit; text-decoration: underline; }
   footer.wrap { padding-bottom: clamp(36px, 5vw, 72px); }
@@ -653,12 +653,61 @@ section#services {
   .inquiry-consent input { flex: 0 0 auto; margin-top: 4px; accent-color: #5b4088; }
   .inquiry a:not(.btn) { color: #523879; text-decoration: underline; }
   .inquiry .btn { font: inherit; font-weight: 600; }
-  .inquiry .inquiry-next { background: #294dab; color: #fff; }
+  .inquiry .inquiry-next { background: var(--accent); color: #fff; }
   .inquiry > .btn { justify-self: start; }
   .inquiry-result { display: grid; gap: 10px; }
   .inquiry-result[hidden] { display: none; }
   .inquiry-result .inquiry-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .inquiry .inquiry-status { font-size: 14px; margin: 0; max-width: none; }
+</style>
+<style>
+  .final.final-invitation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 3vw, 36px);
+    padding: clamp(48px, 8vw, 106px) clamp(18px, 5vw, 56px);
+    text-align: center;
+  }
+  .final-invitation h2 { margin: 0; font-size: clamp(30px, 5.2vw, 71px); line-height: 1.08; }
+  .final-invitation h2 span { color: var(--ink-3); }
+  .final-invitation button { cursor: pointer; font-family: inherit; }
+  .inquiry-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(560px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    color: #242032;
+    background: #fff;
+    box-shadow: 0 24px 72px #221b3a38;
+    overflow: auto;
+  }
+  .inquiry-dialog::backdrop { background: #211a34a3; }
+  body:has(.inquiry-dialog[open]) { overflow: hidden; }
+  .inquiry-dialog .inquiry { padding-top: clamp(26px, 4vw, 40px); }
+  .inquiry-dialog .inquiry h3 { margin-right: 36px; }
+  .inquiry-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #f3edf8;
+    color: #4a336c;
+    font: 28px/1 system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .inquiry-close:hover { background: #e9dff2; }
+  .inquiry-close:focus-visible { outline: 2px solid #5b4088; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -729,17 +778,18 @@ section#services {
   </details></div>
 </section>
 <div class="section-trim trim-contact" aria-hidden="true"><i></i><i></i><i></i></div>
-<section class="final reveal" id="write">
-    <div>
-      <div class="eyebrow">Написать</div>
-      <h2 id="finalTitle">Обсудим ваш сайт</h2>
-      <p>Опишите задачу в форме или напишите мне напрямую в MAX.</p>
-      <div class="cta" data-cta></div>
-    </div>
-    <form class="inquiry ym-hide-content ym-disable-submit" id="inquiry-form" aria-labelledby="inquiry-title" method="post">
-      <h3 id="inquiry-title">Заявка на сайт</h3>
+<section class="final final-invitation reveal" id="write" aria-labelledby="finalTitle">
+  <h2 id="finalTitle">Есть идея для сайта?<br><span>Давайте обсудим проект</span></h2>
+  <button type="button" class="btn btn-main" id="open-inquiry" aria-haspopup="dialog"><span aria-hidden="true">+</span> Рассказать о проекте</button>
+</section>
+</main>
+
+<dialog class="inquiry-dialog" id="inquiry-dialog" aria-labelledby="inquiry-title">
+  <button type="button" class="inquiry-close" aria-label="Закрыть форму"><span aria-hidden="true">×</span></button>
+  <form class="inquiry ym-hide-content ym-disable-submit" id="inquiry-form" aria-labelledby="inquiry-title" method="post">
+      <h3 id="inquiry-title">Расскажите о проекте</h3>
       <label for="inquiry-name">Как к вам обращаться
-        <input id="inquiry-name" class="ym-disable-keys" autocomplete="given-name" maxlength="80" placeholder="Например, Анна" required disabled>
+        <input id="inquiry-name" class="ym-disable-keys" autocomplete="given-name" autofocus maxlength="80" placeholder="Например, Анна" required disabled>
       </label>
       <label for="inquiry-project">Что нужно сделать
         <textarea id="inquiry-project" class="ym-disable-keys" rows="3" maxlength="1500" placeholder="Например, сайт для студии с услугами и записью" required disabled></textarea>
@@ -761,9 +811,7 @@ section#services {
       </div>
       <noscript><p>Чтобы написать без формы, воспользуйтесь кнопкой MAX.</p></noscript>
     </form>
-  </section>
-</main>
-
+</dialog>
 <footer class="wrap"><span id="foot"></span><span></span><nav class="privacy-links" aria-label="Персональные данные">
   <a href="politika.html">Политика обработки персональных данных</a>
   <a href="soglasie-zayavka.html">Согласие на обработку заявки</a>
@@ -956,7 +1004,7 @@ moreCases.addEventListener('click', () => {
 <script>
 (() => {
   const form = document.getElementById('inquiry-form');
-  const link = document.querySelector('#write [data-cta] a[data-copy]');
+  const link = document.querySelector('[data-cta] a[data-copy]');
   if (!form || !link || new URL(link.href).origin !== 'https://max.ru') return;
 
   const name = document.getElementById('inquiry-name');
@@ -1003,6 +1051,21 @@ moreCases.addEventListener('click', () => {
     }
   });
   form.querySelectorAll('[disabled]').forEach(control => { control.disabled = false; });
+})();
+</script>
+<script>
+(() => {
+  const dialog = document.getElementById('inquiry-dialog');
+  const trigger = document.getElementById('open-inquiry');
+  let pressedBackdrop = false;
+  trigger.addEventListener('click', () => dialog.showModal());
+  dialog.querySelector('.inquiry-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('pointerdown', event => { pressedBackdrop = event.target === dialog; });
+  dialog.addEventListener('click', event => {
+    if (pressedBackdrop && event.target === dialog) dialog.close();
+    pressedBackdrop = false;
+  });
+  dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
 })();
 </script>
 </body>
