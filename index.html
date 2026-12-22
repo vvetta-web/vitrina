@@ -620,52 +620,10 @@ section#services {
 </style>
 
 <style>
-  .inquiry {
-    display: grid;
-    gap: 14px;
-    min-width: 0;
-    padding: clamp(16px, 3vw, 28px);
-    border: 1px solid #dfd4e9;
-    border-radius: 24px;
-    background: #fff;
-    color: #242032;
-  }
-  .inquiry h3 { margin: 0; font-size: clamp(20px, 2.2vw, 26px); }
-  .inquiry label { display: grid; gap: 5px; font-size: 15px; font-weight: 600; }
-  .inquiry input:not([type="checkbox"]), .inquiry textarea {
-    width: 100%;
-    min-width: 0;
-    padding: 10px 12px;
-    border: 1px solid #cbc0d6;
-    border-radius: 12px;
-    background: #faf8fc;
-    color: #242032;
-    font: inherit;
-    font-weight: 400;
-  }
-  .inquiry textarea { resize: vertical; }
-  .inquiry textarea[readonly] { min-height: 100px; }
-  .inquiry :is(input, textarea, button, a):focus-visible {
-    outline: 2px solid #5b4088;
-    outline-offset: 3px;
-  }
-  .inquiry .inquiry-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; font-weight: 400; }
-  .inquiry-consent input { flex: 0 0 auto; margin-top: 4px; accent-color: #5b4088; }
-  .inquiry a:not(.btn) { color: #523879; text-decoration: underline; }
-  .inquiry .btn { font: inherit; font-weight: 600; }
-  .inquiry .inquiry-next { background: var(--accent); color: #fff; }
-  .inquiry > .btn { justify-self: start; }
-  .inquiry-result { display: grid; gap: 10px; }
-  .inquiry-result[hidden] { display: none; }
-  .inquiry-result .inquiry-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .inquiry .inquiry-status { font-size: 14px; margin: 0; max-width: none; }
-</style>
-<style>
   .final.final-invitation {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: clamp(18px, 3vw, 36px);
     padding: clamp(48px, 8vw, 106px) clamp(18px, 5vw, 56px);
     text-align: center;
@@ -673,41 +631,55 @@ section#services {
   .final-invitation h2 { margin: 0; font-size: clamp(30px, 5.2vw, 71px); line-height: 1.08; }
   .final-invitation h2 span { color: var(--ink-3); }
   .final-invitation button { cursor: pointer; font-family: inherit; }
-  .inquiry-dialog {
+  .contact-dialog {
     position: fixed;
     inset: 0;
-    width: min(560px, calc(100% - 24px));
-    max-height: calc(100dvh - 24px);
     margin: auto;
+    width: min(940px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
     padding: 0;
     border: 0;
-    border-radius: 24px;
-    color: #242032;
-    background: #fff;
-    box-shadow: 0 24px 72px #221b3a38;
+    border-radius: 26px;
+    color: var(--ink);
+    background: #eee7f5;
     overflow: auto;
+    box-shadow: 0 24px 72px #221b3a38;
   }
-  .inquiry-dialog::backdrop { background: #211a34a3; }
-  body:has(.inquiry-dialog[open]) { overflow: hidden; }
-  .inquiry-dialog .inquiry { padding-top: clamp(26px, 4vw, 40px); }
-  .inquiry-dialog .inquiry h3 { margin-right: 36px; }
-  .inquiry-close {
+  .contact-dialog::backdrop { background: #211a34a3; }
+  body:has(.contact-dialog[open]) { overflow: hidden; }
+  .contact-dialog .final {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: clamp(32px, 5vw, 56px) clamp(18px, 5vw, 48px);
+    border: 0;
+    border-radius: inherit;
+  }
+  @media (min-width: 720px) {
+    .contact-dialog .final { grid-template-columns: 1.12fr .88fr; }
+  }
+  .contact-dialog .final h2 { font-size: clamp(27px, 4vw, 46px); margin-right: 22px; }
+  .contact-dialog .cta { margin-top: 20px; }
+  .contact-dialog .chat { max-width: none; }
+  .contact-dialog .chat .bubble { margin: 14px 0 0 auto; max-width: 88%; color: #fff; }
+  .contact-close {
     position: absolute;
+    z-index: 1;
     top: 10px;
     right: 10px;
-    width: 40px;
-    height: 40px;
     display: grid;
     place-items: center;
+    width: 40px;
+    height: 40px;
     border: 0;
     border-radius: 50%;
-    background: #f3edf8;
+    background: #faf6ff;
     color: #4a336c;
     font: 28px/1 system-ui, sans-serif;
     cursor: pointer;
   }
-  .inquiry-close:hover { background: #e9dff2; }
-  .inquiry-close:focus-visible { outline: 2px solid #5b4088; outline-offset: 2px; }
+  .contact-close:focus-visible { outline: 2px solid #5b4088; outline-offset: 2px; }
+  .contact-dialog .contact-status { margin-top: 10px; font-size: 13px; }
+  .contact-status:empty { display: none; }
 </style>
 </head>
 <body>
@@ -784,37 +756,24 @@ section#services {
 </section>
 </main>
 
-<dialog class="inquiry-dialog" id="inquiry-dialog" aria-labelledby="inquiry-title">
-  <button type="button" class="inquiry-close" aria-label="Закрыть форму"><span aria-hidden="true">×</span></button>
-  <form class="inquiry ym-hide-content ym-disable-submit" id="inquiry-form" aria-labelledby="inquiry-title" method="post">
-      <h3 id="inquiry-title">Расскажите о проекте</h3>
-      <label for="inquiry-name">Как к вам обращаться
-        <input id="inquiry-name" class="ym-disable-keys" autocomplete="given-name" autofocus maxlength="80" placeholder="Например, Анна" required disabled>
-      </label>
-      <label for="inquiry-project">Что нужно сделать
-        <textarea id="inquiry-project" class="ym-disable-keys" rows="3" maxlength="1500" placeholder="Например, сайт для студии с услугами и записью" required disabled></textarea>
-      </label>
-      <div class="inquiry-consent">
-        <input id="inquiry-consent" type="checkbox" class="ym-disable-keys" required disabled>
-        <label for="inquiry-consent" style="font:inherit;display:block">Я даю <a href="soglasie-zayavka.html" target="_blank" rel="noopener">согласие на обработку данных заявки</a>. <a href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a></label>
-      </div>
-      <button type="submit" class="btn btn-main" disabled>Подготовить заявку</button>
-      <div class="inquiry-result" id="inquiry-result" hidden>
-        <label for="inquiry-message">Текст для MAX
-          <textarea id="inquiry-message" class="ym-disable-keys" rows="4" readonly></textarea>
-        </label>
-        <div class="inquiry-actions">
-          <button type="button" class="btn btn-ghost" id="inquiry-copy">Скопировать заявку</button>
-          <a class="btn inquiry-next" id="inquiry-max" target="_blank" rel="noopener">Открыть MAX</a>
-        </div>
-        <p id="inquiry-status" class="inquiry-status" role="status">Скопируйте текст и отправьте его в чате MAX.</p>
-      </div>
-      <noscript><p>Чтобы написать без формы, воспользуйтесь кнопкой MAX.</p></noscript>
-    </form>
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+  <button type="button" class="contact-close" aria-label="Закрыть окно" autofocus><span aria-hidden="true">×</span></button>
+  <div class="final">
+    <div>
+      <h2 id="contact-title">Покажу демо вашего сайта</h2>
+      <p>Откройте мессенджер и дополните готовое сообщение деталями вашей задачи.</p>
+      <div class="cta" data-cta></div>
+      <p class="contact-status" id="contact-status" role="status"></p>
+    </div>
+    <div class="chat" aria-label="Готовое сообщение">
+      <div class="who"><b id="contact-initial" aria-hidden="true"></b><span id="contact-name"></span></div>
+      <p class="bubble" id="contact-message"></p>
+    </div>
+  </div>
 </dialog>
 <footer class="wrap"><span id="foot"></span><span></span><nav class="privacy-links" aria-label="Персональные данные">
   <a href="politika.html">Политика обработки персональных данных</a>
-  <a href="soglasie-zayavka.html">Согласие на обработку заявки</a>
+
 </nav>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -868,7 +827,7 @@ section#services {
   const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3200); };
   document.addEventListener('click', async (e) => {
     const a = e.target.closest('[data-copy]'); if (!a) return;
-    try { await navigator.clipboard.writeText(msg); toast('Текст сообщения скопирован – вставьте его в чат MAX'); } catch (_) {}
+    try { await navigator.clipboard.writeText(msg); toast('Текст сообщения скопирован – вставьте его в чат MAX'); const status = a.closest('dialog')?.querySelector('#contact-status'); if (status) status.textContent = 'Текст скопирован. Вставьте его в чат MAX.'; } catch (_) {}
   });
 
   // живой телефон
@@ -1002,68 +961,18 @@ moreCases.addEventListener('click', () => {
 </script>
 <script>
 (() => {
-  const form = document.getElementById('inquiry-form');
-  const link = document.querySelector('[data-cta] a[data-copy]');
-  if (!form || !link || new URL(link.href).origin !== 'https://max.ru') return;
-
-  const name = document.getElementById('inquiry-name');
-  const project = document.getElementById('inquiry-project');
-  const checkbox = document.getElementById('inquiry-consent');
-  const result = document.getElementById('inquiry-result');
-  const message = document.getElementById('inquiry-message');
-  const status = document.getElementById('inquiry-status');
-  const copy = document.getElementById('inquiry-copy');
-  const max = document.getElementById('inquiry-max');
-  max.href = link.href;
-
-  for (const field of [name, project, checkbox]) {
-    field.addEventListener('input', () => {
-      field.setCustomValidity('');
-      result.hidden = true;
-      message.value = '';
-    });
-  }
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    for (const field of [name, project]) {
-      field.setCustomValidity(field.value.trim() ? '' : 'Заполните это поле.');
-    }
-    if (!form.reportValidity()) return;
-    message.value = [
-      'Здравствуйте, Елизавета! Хочу обсудить сайт.',
-      'Как ко мне обращаться – ' + name.value.trim(),
-      'Задача – ' + project.value.trim(),
-      'Даю согласие на обработку данных заявки по условиям https://vettasite.ru/soglasie-zayavka.html'
-    ].join('\n\n');
-    status.textContent = 'Скопируйте текст и отправьте его в чате MAX.';
-    result.hidden = false;
-    copy.focus();
-  });
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(message.value);
-      status.textContent = 'Текст скопирован. Откройте MAX, вставьте его и отправьте.';
-    } catch {
-      message.focus();
-      message.select();
-      status.textContent = 'Скопируйте выделенный текст вручную, затем отправьте его в MAX.';
-    }
-  });
-  form.querySelectorAll('[disabled]').forEach(control => { control.disabled = false; });
-})();
-</script>
-<script>
-(() => {
-  const dialog = document.getElementById('inquiry-dialog');
+  const dialog = document.getElementById('contact-dialog');
   const trigger = document.getElementById('open-inquiry');
-  let pressedBackdrop = false;
-  trigger.addEventListener('click', () => dialog.showModal());
-  dialog.querySelector('.inquiry-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('pointerdown', event => { pressedBackdrop = event.target === dialog; });
-  dialog.addEventListener('click', event => {
-    if (pressedBackdrop && event.target === dialog) dialog.close();
-    pressedBackdrop = false;
+  const data = JSON.parse(document.getElementById('data').textContent);
+  const status = document.getElementById('contact-status');
+  document.getElementById('contact-name').textContent = data.name;
+  document.getElementById('contact-initial').textContent = data.name.slice(0, 1).toUpperCase();
+  document.getElementById('contact-message').textContent = data.message;
+  trigger.addEventListener('click', () => {
+    status.textContent = '';
+    dialog.showModal();
   });
+  dialog.querySelector('.contact-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
 })();
 </script>
