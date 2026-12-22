@@ -3,18 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow" data-publish>
-<!-- Yandex.Metrika counter -->
-<script>
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115268355', 'ym');
 
-    ym(115268355, 'init', {ssr:true, webvisor:true, trackHash:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<!-- /Yandex.Metrika counter -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Елизавета – сайты для малого бизнеса</title>
 <meta name="description" content="Работаю по всей России. Создаю одностраничные и многостраничные сайты с услугами, контактами и записью для клиентов.">
@@ -593,9 +582,48 @@ section#services {
 }
 
 </style>
+
+<style>
+  .analytics-consent {
+    position: fixed;
+    inset: auto 16px 16px;
+    z-index: 20;
+    max-width: 520px;
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    padding: 18px;
+    border: 1px solid #dcd5e7;
+    border-radius: 20px;
+    background: #fff;
+    color: #242032;
+    box-shadow: 0 10px 32px #27183c22;
+  }
+  .analytics-consent[hidden] { display: none; }
+  .analytics-consent h2 { font-size: 19px; margin: 0 0 8px; }
+  .analytics-consent p { font-size: 15px; margin: 0 0 12px; }
+  .analytics-consent div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .analytics-consent button {
+    padding: 8px 14px;
+    border: 1px solid #5b4088;
+    border-radius: 999px;
+    background: #fff;
+    color: #4a336c;
+    cursor: pointer;
+    font: inherit;
+  }
+  .privacy-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .privacy-links a, .analytics-settings { color: inherit; text-decoration: underline; }
+  .analytics-settings {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+  }
+</style>
 </head>
 <body>
-<noscript><div><img src="https://mc.yandex.ru/watch/115268355" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
 <header class="top">
   <div class="top-bar">
     <a class="brand" href="#home" aria-label="Елизавета – на главную">
@@ -678,7 +706,12 @@ section#services {
   </section>
 </main>
 
-<footer class="wrap"><span id="foot"></span><span></span></footer>
+<footer class="wrap"><span id="foot"></span><span></span><nav class="privacy-links" aria-label="Персональные данные">
+  <a href="politika.html">Политика обработки персональных данных</a>
+  <a href="soglasie-analytics.html">Согласие на аналитику</a>
+  <button type="button" class="analytics-settings" id="analytics-settings" hidden>Настройки аналитики</button>
+</nav>
+</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script id="data" type="application/json">{"name":"Елизавета","greetingName":"Елизавета","city":"","cityIn":"","photo":"","palette":"А","theme":"lilac-silver","featured":["https://vvetta-web.github.io/","https://vvetta-web.github.io/chayny-dom/","https://vvetta-web.github.io/bort-vs24/"],"messengers":{"telegram":"vetta585","whatsapp":"","max":"https://max.ru/u/f9LHodD0cOK_GMQqZ4tPMP5NclwAJubqN5zlkaKX5Zo9lM27A8DeuOZN68U"},"message":"Здравствуйте, Елизавета! Хочу обсудить сайт для своего бизнеса. С чего начнём?","services":[{"title":"Сайт-одностраничник","desc":"Страница для бизнеса с услугами, контактами и кнопкой заявки.","price":"от 15 000 ₽"},{"title":"Многостраничный сайт","desc":"До 7 страниц.","price":"от 25 000 ₽"},{"title":"Перенос на домен или Тильду","desc":"Перенос готовой страницы на ваш домен или в Тильду.","price":"По запросу"},{"title":"Доработки сайта","desc":"Обновление текстов, фотографий или разделов готового сайта.","price":"По запросу"}],"cases":[{"title":"Свой дом","niche":"Строительство каркасных домов и бань","city":"Калуга","url":"https://vvetta-web.github.io/portfolio-stroiteli/","kind":"study","about":"Одностраничный сайт о строительстве каркасных домов и бань в Калуге.","task":"Объяснить будущему заказчику, из чего складывается смета, как проходит стройка и что проверять перед оплатой каждого этапа.","did":"Разделила лендинг на пять этапов – от фундамента до сдачи. Для каждого показала состав работ, сроки и условия приёмки. Добавила сравнение каркаса и готового дома в одном ракурсе, раздел о смете и кнопки расчёта стоимости.","desktop":"assets/case-vvetta-web-github-io-portfolio-stroiteli-desktop.webp","mobile":"assets/case-vvetta-web-github-io-portfolio-stroiteli-mobile.webp"},{"title":"Кофе & Бетон","niche":"Кофейня","city":"Москва","about":"Сайт кофейни с меню, ценами и афишей. Оформление в стиле брутализма.","url":"https://vvetta-web.github.io/","kind":"demo","desktop":"assets/case-coffee-concrete-desktop.webp","mobile":"assets/case-coffee-concrete-mobile.webp"},{"title":"Чайный дом","niche":"Магазин чая","city":"Астана","about":"Витрина китайского чая с каталогом, условиями доставки и заказом в мессенджере.","url":"https://vvetta-web.github.io/chayny-dom/","kind":"demo","desktop":"assets/case-tea-house-desktop.webp","mobile":"assets/case-tea-house-mobile.webp"},{"title":"Борт","niche":"Шиномонтаж","city":"Тюмень","about":"Сайт мастерской с услугами по ремонту шин, правке дисков и восстановлению шипов.","url":"https://vvetta-web.github.io/bort-vs24/","kind":"demo","desktop":"assets/case-127-0-0-1-63682-bort-vs24-desktop.webp","mobile":"assets/case-127-0-0-1-63682-bort-vs24-mobile.webp"},{"title":"Маин Детейлинг","niche":"Детейлинг","city":"Сочи","about":"Сайт студии с услугами ухода за кузовом и салоном и программой обучения детейлингу.","url":"https://vvetta-web.github.io/main-detailing/","kind":"demo","desktop":"assets/case-127-0-0-1-63682-main-detailing-desktop.webp","mobile":"assets/case-127-0-0-1-63682-main-detailing-mobile.webp"},{"title":"Таурус","niche":"Автомойка и детейлинг","city":"Сочи","about":"Сайт автомойки с перечнем услуг и условиями посещения.","url":"https://vvetta-web.github.io/taurus/","kind":"demo","desktop":"assets/case-127-0-0-1-63682-taurus-desktop.webp","mobile":"assets/case-127-0-0-1-63682-taurus-mobile.webp"},{"title":"Neon Wash","niche":"Автомойка и детейлинг","city":"Сочи","about":"Сайт автомойки в Хосте с выбором услуги и заявкой на удобное время.","url":"https://vvetta-web.github.io/avtomoyka-neon-wash/","kind":"demo","desktop":"assets/case-127-0-0-1-63682-avtomoyka-neon-wash-desktop.webp","mobile":"assets/case-127-0-0-1-63682-avtomoyka-neon-wash-mobile.webp"}],"legal":{"status":"самозанятый","fio":"","inn":"","ogrnip":"","email":""},"lead":"Работаю по всей России. Создаю одностраничные и многостраничные сайты с услугами, контактами и записью для клиентов.","steps":[["Уточняю задачу","Спрашиваю о вашем бизнесе, клиентах и цели сайта. Предлагаю подходящий формат."],["Собираю демо","Готовлю первую версию сайта. Её можно посмотреть на компьютере и телефоне."],["Вношу правки","Собираю ваши комментарии в один список и обновляю тексты, фотографии и оформление."],["Запускаю сайт","После согласования могу перенести сайт на ваш домен или в Тильду."]],"faq":[["Что прислать, чтобы начать?","Расскажите, чем занимается ваш бизнес и что должны делать посетители сайта: звонить, записываться или оставлять заявку. Если есть фото, логотип, прайс или ссылки на сайты, которые вам нравятся, приложите их."],["Какой сайт мне подойдёт?","Одностраничник подходит, когда нужно представить услуги и собрать заявки на одной странице. Если каждому направлению нужна своя страница, предложу многостраничный сайт до 7 страниц."],["Сколько стоит сайт?","Одностраничник стоит от 15 000 ₽, многостраничный сайт до 7 страниц – от 25 000 ₽. Точную стоимость назову после обсуждения задачи."],["Можно ли внести правки после просмотра демо?","Да. Соберу ваши замечания по текстам, фотографиям и оформлению и внесу согласованные правки."],["Можете перенести сайт на мой домен или в Тильду?","Да. Перенос и доработки оцениваю отдельно, когда понятен объём работы."],["Вы работаете с клиентами из других городов?","Да, работаю удалённо по всей России. Задачу, материалы и правки можно обсудить в переписке."]]}</script>
@@ -806,6 +839,63 @@ moreCases.addEventListener('click', () => {
   next[0]?.querySelector('h3').focus({preventScroll:true});
   next[0]?.scrollIntoView({block:'start', behavior:'instant'});
 });
+</script>
+
+<section class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-title" hidden>
+  <h2 id="analytics-title">Аналитика сайта</h2>
+  <p>Яндекс Метрика использует файлы cookie и записывает действия на странице через Вебвизор. Это помогает понять, как посетители пользуются витриной.</p>
+  <p><a href="politika.html">Политика обработки данных</a> · <a href="soglasie-analytics.html">Текст согласия на аналитику</a></p>
+  <div>
+    <button type="button" data-analytics-choice="allow">Разрешить аналитику</button>
+    <button type="button" data-analytics-choice="deny">Отклонить</button>
+  </div>
+</section>
+<script>
+(() => {
+  const consentKey = 'vettasite-analytics-choice-v1';
+  const panel = document.getElementById('analytics-consent');
+  const settings = document.getElementById('analytics-settings');
+  let choice;
+  let started = false;
+  try { choice = localStorage.getItem(consentKey); } catch {}
+  const requestedSettings = new URL(location.href).searchParams.get('analytics') === 'settings';
+
+  function startAnalytics() {
+    if (started) return;
+    started = true;
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115268355', 'ym');
+
+    ym(115268355, 'init', {ssr:true, webvisor:true, trackHash:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+
+  }
+
+  function finishChoice(nextChoice) {
+    choice = nextChoice;
+    try {
+      localStorage.setItem(consentKey, choice);
+    } catch {}
+    panel.hidden = true;
+    settings.focus();
+    if (choice === 'allow') startAnalytics();
+    if (choice === 'deny' && started) location.reload();
+  }
+
+  settings.hidden = false;
+  settings.addEventListener('click', () => {
+    panel.hidden = false;
+    panel.querySelector('button').focus();
+  });
+  panel.querySelectorAll('[data-analytics-choice]').forEach(button => {
+    button.addEventListener('click', () => finishChoice(button.dataset.analyticsChoice));
+  });
+  panel.hidden = !requestedSettings && (choice === 'allow' || choice === 'deny');
+  if (choice === 'allow') startAnalytics();
+})();
 </script>
 </body>
 </html>
