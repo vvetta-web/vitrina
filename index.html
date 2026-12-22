@@ -591,7 +591,7 @@ section#services {
     max-width: 520px;
     max-height: calc(100dvh - 32px);
     overflow: auto;
-    padding: 18px;
+    padding: 11px 14px;
     border: 1px solid #dcd5e7;
     border-radius: 20px;
     background: #fff;
@@ -599,18 +599,21 @@ section#services {
     box-shadow: 0 10px 32px #27183c22;
   }
   .analytics-consent[hidden] { display: none; }
-  .analytics-consent h2 { font-size: 19px; margin: 0 0 8px; }
-  .analytics-consent p { font-size: 15px; margin: 0 0 12px; }
+  .analytics-consent h2 { font-size: 16px; margin: 0 0 4px; }
+  .analytics-consent p { font-size: 13px; line-height: 1.4; margin: 0 0 6px; }
   .analytics-consent div { display: flex; flex-wrap: wrap; gap: 8px; }
   .analytics-consent button {
-    padding: 8px 14px;
+    min-height: 32px;
+    padding: 4px 11px;
     border: 1px solid #5b4088;
     border-radius: 999px;
     background: #fff;
     color: #4a336c;
     cursor: pointer;
-    font: inherit;
+    font: 600 13px/1.3 system-ui, sans-serif;
   }
+  .btn.btn-main[data-copy] { background: #294dab; color: #fff; box-shadow: 0 12px 26px -14px #294dab; }
+  .btn.btn-main[data-copy]:hover { background: #203d8a; }
   .privacy-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .privacy-links a { color: inherit; text-decoration: underline; }
   footer.wrap { padding-bottom: clamp(36px, 5vw, 72px); }
@@ -747,9 +750,9 @@ section#services {
     max: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5A9.5 9.5 0 0 0 2.5 12c0 1.9.6 3.7 1.5 5.2L3 21l3.9-1a9.5 9.5 0 1 0 5.1-17.5zm-4 6.2h2l2 3.4 2-3.4h2v6.6h-1.8v-3.9l-1.8 3h-.8l-1.8-3v3.9H8z"/></svg>'
   };
   const links = [];
+  if (M.max) links.push({ k: 'max', label: 'MAX', href: M.max, copy: true });
   if (M.telegram) links.push({ k: 'telegram', label: 'Telegram', href: `https://t.me/${String(M.telegram).replace(/^@|https?:\/\/t\.me\//g, '')}?text=${enc}` });
   if (M.whatsapp) links.push({ k: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${String(M.whatsapp).replace(/\D/g, '')}?text=${enc}` });
-  if (M.max) links.push({ k: 'max', label: 'MAX', href: M.max, copy: true });
   // бот-продавец: работы, цены и бриф круглые сутки (скилл «Бот-продавец»)
   if (M.bot) links.push({ k: 'telegram', label: 'Бот: работы и заявка', href: M.bot.startsWith('http') ? M.bot : `https://t.me/${M.bot.replace(/^@/, '')}` });
   const ctaHtml = links.map((l, i) => `<a class="btn ${i === 0 ? 'btn-main' : 'btn-ghost'}" href="${esc(l.href)}" target="_blank" rel="noopener" ${l.copy ? 'data-copy' : ''}>${ico[l.k]}${l.label}</a>`).join('') || '<span>Добавьте мессенджер: «добавь в витрину Telegram …»</span>';
@@ -836,8 +839,8 @@ moreCases.addEventListener('click', () => {
 
 <section class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-title" hidden>
   <h2 id="analytics-title">Аналитика сайта</h2>
-  <p>Яндекс Метрика использует файлы cookie и записывает действия на странице через Вебвизор. Это помогает понять, как посетители пользуются витриной.</p>
-  <p><a href="politika.html">Политика обработки данных</a> · <a href="soglasie-analytics.html">Текст согласия на аналитику</a></p>
+  <p>Яндекс Метрика использует cookie, а Вебвизор записывает действия на странице.</p>
+  <p><a href="politika.html">Политика данных</a> · <a href="soglasie-analytics.html">Согласие на аналитику</a></p>
   <div>
     <button type="button" data-analytics-choice="allow">Разрешить аналитику</button>
     <button type="button" data-analytics-choice="deny">Отклонить</button>
