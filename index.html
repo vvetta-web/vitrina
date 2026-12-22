@@ -618,6 +618,48 @@ section#services {
   .privacy-links a { color: inherit; text-decoration: underline; }
   footer.wrap { padding-bottom: clamp(36px, 5vw, 72px); }
 </style>
+
+<style>
+  .inquiry {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(16px, 3vw, 28px);
+    border: 1px solid #dfd4e9;
+    border-radius: 24px;
+    background: #fff;
+    color: #242032;
+  }
+  .inquiry h3 { margin: 0; font-size: clamp(20px, 2.2vw, 26px); }
+  .inquiry label { display: grid; gap: 5px; font-size: 15px; font-weight: 600; }
+  .inquiry input:not([type="checkbox"]), .inquiry textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #cbc0d6;
+    border-radius: 12px;
+    background: #faf8fc;
+    color: #242032;
+    font: inherit;
+    font-weight: 400;
+  }
+  .inquiry textarea { resize: vertical; }
+  .inquiry textarea[readonly] { min-height: 100px; }
+  .inquiry :is(input, textarea, button, a):focus-visible {
+    outline: 2px solid #5b4088;
+    outline-offset: 3px;
+  }
+  .inquiry .inquiry-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; font-weight: 400; }
+  .inquiry-consent input { flex: 0 0 auto; margin-top: 4px; accent-color: #5b4088; }
+  .inquiry a:not(.btn) { color: #523879; text-decoration: underline; }
+  .inquiry .btn { font: inherit; font-weight: 600; }
+  .inquiry .inquiry-next { background: #294dab; color: #fff; }
+  .inquiry > .btn { justify-self: start; }
+  .inquiry-result { display: grid; gap: 10px; }
+  .inquiry-result[hidden] { display: none; }
+  .inquiry-result .inquiry-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .inquiry .inquiry-status { font-size: 14px; margin: 0; max-width: none; }
+</style>
 </head>
 <body>
 
@@ -690,21 +732,41 @@ section#services {
 <section class="final reveal" id="write">
     <div>
       <div class="eyebrow">Написать</div>
-      <h2 id="finalTitle">Покажу демо вашего сайта</h2>
-      <p>Откройте мессенджер и дополните готовое сообщение деталями вашей задачи.</p>
+      <h2 id="finalTitle">Обсудим ваш сайт</h2>
+      <p>Опишите задачу в форме или напишите мне напрямую в MAX.</p>
       <div class="cta" data-cta></div>
     </div>
-    <div class="chat" aria-hidden="true">
-      <div class="who"><span id="chatAva"></span><div><span id="chatName"></span><small>в сети</small></div></div>
-      <div class="bubble" id="bubble"></div>
-      <div class="bubble-time">сейчас</div>
-      <div class="typing"><i></i><i></i><i></i></div>
-    </div>
+    <form class="inquiry ym-hide-content ym-disable-submit" id="inquiry-form" aria-labelledby="inquiry-title" method="post">
+      <h3 id="inquiry-title">Заявка на сайт</h3>
+      <label for="inquiry-name">Как к вам обращаться
+        <input id="inquiry-name" class="ym-disable-keys" autocomplete="given-name" maxlength="80" placeholder="Например, Анна" required disabled>
+      </label>
+      <label for="inquiry-project">Что нужно сделать
+        <textarea id="inquiry-project" class="ym-disable-keys" rows="3" maxlength="1500" placeholder="Например, сайт для студии с услугами и записью" required disabled></textarea>
+      </label>
+      <div class="inquiry-consent">
+        <input id="inquiry-consent" type="checkbox" class="ym-disable-keys" required disabled>
+        <label for="inquiry-consent" style="font:inherit;display:block">Я даю <a href="soglasie-zayavka.html" target="_blank" rel="noopener">согласие на обработку данных заявки</a>. <a href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a></label>
+      </div>
+      <button type="submit" class="btn btn-main" disabled>Подготовить заявку</button>
+      <div class="inquiry-result" id="inquiry-result" hidden>
+        <label for="inquiry-message">Текст для MAX
+          <textarea id="inquiry-message" class="ym-disable-keys" rows="4" readonly></textarea>
+        </label>
+        <div class="inquiry-actions">
+          <button type="button" class="btn btn-ghost" id="inquiry-copy">Скопировать заявку</button>
+          <a class="btn inquiry-next" id="inquiry-max" target="_blank" rel="noopener">Открыть MAX</a>
+        </div>
+        <p id="inquiry-status" class="inquiry-status" role="status">Скопируйте текст и отправьте его в чате MAX.</p>
+      </div>
+      <noscript><p>Чтобы написать без формы, воспользуйтесь кнопкой MAX.</p></noscript>
+    </form>
   </section>
 </main>
 
 <footer class="wrap"><span id="foot"></span><span></span><nav class="privacy-links" aria-label="Персональные данные">
   <a href="politika.html">Политика обработки персональных данных</a>
+  <a href="soglasie-zayavka.html">Согласие на обработку заявки</a>
   <a href="soglasie-analytics.html">Согласие на аналитику</a>
 </nav>
 </footer>
@@ -723,8 +785,7 @@ section#services {
   $('hello').innerHTML = `${ava}<span>Привет, я ${esc(D.greetingName || D.name)}</span>`;
   $('h1').innerHTML = D.h1 || `Сайты для малого бизнеса${D.city ? ` в <em>${esc(D.cityIn || D.city)}</em>` : ''}`;
   $('lead').textContent = D.lead || 'Соберу готовое демо вашего сайта до разговора – вы смотрите результат, а потом решаете.';
-  $('chatAva').innerHTML = ava; $('chatName').textContent = D.name;
-  $('bubble').textContent = D.message;
+
   $('foot').textContent = `© ${new Date().getFullYear()} ${D.name}${D.city ? ', ' + D.city : ''}`;
 
   const cases = D.cases || [];
@@ -890,6 +951,58 @@ moreCases.addEventListener('click', () => {
   });
   panel.hidden = !requestedSettings && (choice === 'allow' || choice === 'deny');
   if (choice === 'allow') startAnalytics();
+})();
+</script>
+<script>
+(() => {
+  const form = document.getElementById('inquiry-form');
+  const link = document.querySelector('#write [data-cta] a[data-copy]');
+  if (!form || !link || new URL(link.href).origin !== 'https://max.ru') return;
+
+  const name = document.getElementById('inquiry-name');
+  const project = document.getElementById('inquiry-project');
+  const checkbox = document.getElementById('inquiry-consent');
+  const result = document.getElementById('inquiry-result');
+  const message = document.getElementById('inquiry-message');
+  const status = document.getElementById('inquiry-status');
+  const copy = document.getElementById('inquiry-copy');
+  const max = document.getElementById('inquiry-max');
+  max.href = link.href;
+
+  for (const field of [name, project, checkbox]) {
+    field.addEventListener('input', () => {
+      field.setCustomValidity('');
+      result.hidden = true;
+      message.value = '';
+    });
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const field of [name, project]) {
+      field.setCustomValidity(field.value.trim() ? '' : 'Заполните это поле.');
+    }
+    if (!form.reportValidity()) return;
+    message.value = [
+      'Здравствуйте, Елизавета! Хочу обсудить сайт.',
+      'Как ко мне обращаться – ' + name.value.trim(),
+      'Задача – ' + project.value.trim(),
+      'Даю согласие на обработку данных заявки по условиям https://vettasite.ru/soglasie-zayavka.html'
+    ].join('\n\n');
+    status.textContent = 'Скопируйте текст и отправьте его в чате MAX.';
+    result.hidden = false;
+    copy.focus();
+  });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(message.value);
+      status.textContent = 'Текст скопирован. Откройте MAX, вставьте его и отправьте.';
+    } catch {
+      message.focus();
+      message.select();
+      status.textContent = 'Скопируйте выделенный текст вручную, затем отправьте его в MAX.';
+    }
+  });
+  form.querySelectorAll('[disabled]').forEach(control => { control.disabled = false; });
 })();
 </script>
 </body>
