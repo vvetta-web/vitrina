@@ -630,90 +630,8 @@ section#services {
   }
   .final-invitation h2 { margin: 0; font-size: clamp(30px, 5.2vw, 71px); line-height: 1.08; }
   .final-invitation h2 span { color: var(--ink-3); }
-  .final-invitation button { cursor: pointer; font-family: inherit; }
-  .contact-dialog {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-    width: min(940px, calc(100% - 24px));
-    max-height: calc(100dvh - 24px);
-    padding: 0;
-    border: 0;
-    border-radius: 26px;
-    color: var(--ink);
-    background: #eee7f5;
-    overflow: auto;
-    box-shadow: 0 24px 72px #221b3a38;
-  }
-  .contact-dialog::backdrop { background: #211a34a3; }
-  body:has(.contact-dialog[open]) { overflow: hidden; }
-  .contact-dialog .final {
-    grid-template-columns: minmax(0, 1fr);
-    margin: 0;
-    padding: clamp(32px, 5vw, 56px) clamp(18px, 5vw, 48px);
-    border: 0;
-    border-radius: inherit;
-  }
-  @media (min-width: 720px) {
-    .contact-dialog .final { grid-template-columns: 1.12fr .88fr; }
-  }
-  .contact-dialog .final h2 { font-size: clamp(27px, 4vw, 46px); margin-right: 22px; }
-  .contact-dialog .cta { margin-top: 20px; }
-  .contact-dialog .chat { max-width: none; }
-  .contact-dialog .chat .bubble { margin: 14px 0 0 auto; max-width: 88%; color: #fff; }
-  .contact-close {
-    position: absolute;
-    z-index: 1;
-    top: 10px;
-    right: 10px;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 0;
-    border-radius: 50%;
-    background: #faf6ff;
-    color: #4a336c;
-    font: 28px/1 system-ui, sans-serif;
-    cursor: pointer;
-  }
-  .contact-close:focus-visible { outline: 2px solid #5b4088; outline-offset: 2px; }
-  .contact-dialog .contact-status { margin-top: 10px; font-size: 13px; }
-  .contact-status:empty { display: none; }
-</style>
-<style>
-  .contact-dialog { width: min(590px, calc(100% - 24px)); background: #fff; }
-  .request-form { display: grid; gap: 16px; padding: clamp(24px, 5vw, 42px); color: var(--ink); }
-  .request-form h2 { margin: 0 30px 0 0; font-size: clamp(26px, 5vw, 38px); line-height: 1.15; }
-  .request-form p { margin: 0; font-size: 15px; color: var(--ink-2); }
-  .request-form label { font-size: 15px; font-weight: 600; }
-  .request-field { display: grid; gap: 6px; min-width: 0; }
-  .request-form input[type="text"], .request-form textarea {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    padding: 11px 12px;
-    border: 1px solid #d5c9e2;
-    border-radius: 12px;
-    background: #f9f6fc;
-    color: var(--ink);
-    font: inherit;
-    font-weight: 400;
-  }
-  .request-channels { display: flex; flex-wrap: wrap; gap: 7px; border: 0; margin: 0; padding: 0; }
-  .request-channels legend { margin-bottom: 8px; padding: 0; font-size: 15px; font-weight: 600; }
-  .request-channel { position: relative; }
-  .request-channel input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
-  .request-channel span { display: block; padding: 8px 11px; border: 1px solid #d5c9e2; border-radius: 999px; font-size: 14px; }
-  .request-channel input:checked + span { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .request-channel input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .request-channel[hidden], .request-result[hidden] { display: none; }
-  .request-checkbox { display: flex; gap: 8px; align-items: flex-start; }
-  .request-checkbox input { flex: 0 0 auto; margin: 4px 0 0; accent-color: var(--accent); }
-  .request-checkbox label { font-size: 14px; font-weight: 400; }
-  .request-form a:not(.btn) { color: var(--accent); text-decoration: underline; }
-  .request-form .btn { font-family: inherit; cursor: pointer; }
-  .request-result { display: grid; gap: 8px; }
+  .final-invitation p { margin: 0; max-width: 62ch; font-size: clamp(16px, 1.65vw, 21px); }
+  .final-invitation .cta { margin-top: 0; justify-content: center; }
 </style>
 </head>
 <body>
@@ -786,43 +704,14 @@ section#services {
 <div class="section-trim trim-contact" aria-hidden="true"><i></i><i></i><i></i></div>
 <section class="final final-invitation reveal" id="write" aria-labelledby="finalTitle">
   <h2 id="finalTitle">Есть идея для сайта?<br><span>Давайте обсудим проект</span></h2>
-  <button type="button" class="btn btn-main" id="open-inquiry" aria-haspopup="dialog"><span aria-hidden="true">+</span> Рассказать о проекте</button>
+  <p>Откройте мессенджер и дополните готовое сообщение деталями вашей задачи.</p>
+  <div class="cta" data-cta data-contact-channels aria-label="Связаться в мессенджере"></div>
 </section>
 </main>
 
-<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
-  <button type="button" class="contact-close" aria-label="Закрыть окно"><span aria-hidden="true">×</span></button>
-  <form class="request-form ym-hide-content ym-disable-submit" id="messenger-request" method="post">
-    <h2 id="contact-title">Обсудить проект</h2>
-    <p>Укажите имя и выберите, куда отправить заявку.</p>
-    <label class="request-field" for="request-name">Как вас зовут
-      <input id="request-name" class="ym-disable-keys" type="text" autocomplete="given-name" placeholder="Например, Анна" maxlength="80" required disabled autofocus>
-    </label>
-    <fieldset class="request-channels" disabled>
-      <legend>Мессенджер</legend>
-      <label class="request-channel"><input type="radio" name="channel" value="max" checked><span>MAX</span></label>
-      <label class="request-channel"><input type="radio" name="channel" value="telegram"><span>Telegram</span></label>
-      <label class="request-channel" hidden><input type="radio" name="channel" value="whatsapp" disabled><span>WhatsApp</span></label>
-    </fieldset>
-    <label class="request-field" for="request-contact">Контакт для ответа (необязательно)
-      <input id="request-contact" class="ym-disable-keys" type="text" placeholder="Номер телефона или ссылка на профиль" maxlength="120" disabled>
-    </label>
-    <div class="request-checkbox">
-      <input id="request-consent" class="ym-disable-keys" type="checkbox" required disabled>
-      <label for="request-consent">Даю <a href="soglasie-zayavka.html" target="_blank" rel="noopener">согласие на обработку данных заявки</a>. <a href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a></label>
-    </div>
-    <button type="submit" class="btn btn-main" id="request-submit" disabled>Перейти в MAX</button>
-    <div class="request-result" id="request-result" hidden>
-      <p id="request-status" role="status"></p>
-      <label class="request-field" for="request-message">Текст заявки
-        <textarea id="request-message" class="ym-disable-keys" rows="3" readonly></textarea>
-      </label>
-    </div>
-  </form>
-</dialog>
 <footer class="wrap"><span id="foot"></span><span></span><nav class="privacy-links" aria-label="Персональные данные">
   <a href="politika.html">Политика обработки персональных данных</a>
-  <a href="soglasie-zayavka.html">Согласие на обработку заявки</a>
+
 
 </nav>
 </footer>
@@ -872,12 +761,19 @@ section#services {
   if (M.whatsapp) links.push({ k: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${String(M.whatsapp).replace(/\D/g, '')}?text=${enc}` });
   // бот-продавец: работы, цены и бриф круглые сутки (скилл «Бот-продавец»)
   if (M.bot) links.push({ k: 'telegram', label: 'Бот: работы и заявка', href: M.bot.startsWith('http') ? M.bot : `https://t.me/${M.bot.replace(/^@/, '')}` });
-  const ctaHtml = links.map((l, i) => `<a class="btn ${i === 0 ? 'btn-main' : 'btn-ghost'}" href="${esc(l.href)}" target="_blank" rel="noopener" ${l.copy ? 'data-copy' : ''}>${ico[l.k]}${l.label}</a>`).join('') || '<span>Добавьте мессенджер: «добавь в витрину Telegram …»</span>';
-  document.querySelectorAll('[data-cta]').forEach((el) => { el.innerHTML = ctaHtml; });
+  const renderCta = items => items.map((l, i) => `<a class="btn ${i === 0 ? 'btn-main' : 'btn-ghost'}" href="${esc(l.href)}" target="_blank" rel="noopener" ${l.copy ? 'data-copy' : ''}>${ico[l.k]}${l.label}</a>`).join('') || '<span>Добавьте мессенджер: «добавь в витрину Telegram …»</span>';
+  document.querySelectorAll('[data-cta]').forEach((el) => {
+    const whatsapp = String(D.requestWhatsapp || '').replace(/\D/g, '');
+    const channels = [...links];
+    if (el.hasAttribute('data-contact-channels') && /^[1-9]\d{7,14}$/.test(whatsapp) && !channels.some(link => link.k === 'whatsapp')) {
+      channels.push({ k: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/' + whatsapp + '?text=' + enc });
+    }
+    el.innerHTML = renderCta(channels);
+  });
   const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3200); };
   document.addEventListener('click', async (e) => {
     const a = e.target.closest('[data-copy]'); if (!a) return;
-    try { await navigator.clipboard.writeText(msg); toast('Текст сообщения скопирован – вставьте его в чат MAX'); const status = a.closest('dialog')?.querySelector('#contact-status'); if (status) status.textContent = 'Текст скопирован. Вставьте его в чат MAX.'; } catch (_) {}
+    try { await navigator.clipboard.writeText(msg); toast('Текст сообщения скопирован – вставьте его в чат MAX'); } catch (_) {}
   });
 
   // живой телефон
@@ -1007,74 +903,6 @@ moreCases.addEventListener('click', () => {
   });
   panel.hidden = !requestedSettings && (choice === 'allow' || choice === 'deny');
   if (choice === 'allow') startAnalytics();
-})();
-</script>
-<script>
-(() => {
-  const dialog = document.getElementById('contact-dialog');
-  const trigger = document.getElementById('open-inquiry');
-  const data = JSON.parse(document.getElementById('data').textContent);
-  const form = document.getElementById('messenger-request');
-  const name = document.getElementById('request-name');
-  const contact = document.getElementById('request-contact');
-  const button = document.getElementById('request-submit');
-  const result = document.getElementById('request-result');
-  const status = document.getElementById('request-status');
-  const preview = document.getElementById('request-message');
-  const chats = {
-    max: { label: 'MAX', href: data.messengers.max, placeholder: 'Номер телефона или ссылка на MAX' },
-    telegram: { label: 'Telegram', href: 'https://t.me/' + String(data.messengers.telegram || '').replace(/^@|^https?:\/\/t\.me\//g, ''), placeholder: '@ник в Telegram' },
-    whatsapp: { label: 'WhatsApp', href: '', placeholder: 'Номер телефона в WhatsApp' }
-  };
-  const whatsapp = String(data.requestWhatsapp || '').replace(/\D/g, '');
-  const whatsappChoice = form.elements.channel[2];
-  if (/^[1-9]\d{7,14}$/.test(whatsapp)) {
-    chats.whatsapp.href = 'https://wa.me/' + whatsapp;
-    whatsappChoice.closest('label').hidden = false;
-    whatsappChoice.disabled = false;
-  }
-
-  function refreshChoice() {
-    const channel = chats[form.elements.channel.value];
-    button.textContent = 'Перейти в ' + channel.label;
-    contact.placeholder = channel.placeholder;
-    result.hidden = true;
-    preview.value = '';
-  }
-
-  form.addEventListener('change', refreshChoice);
-  name.addEventListener('input', () => name.setCustomValidity(''));
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    name.setCustomValidity(name.value.trim() ? '' : 'Укажите ваше имя.');
-    if (!form.reportValidity()) return;
-    const key = form.elements.channel.value;
-    const channel = chats[key];
-    if (!channel.href) return;
-    const target = new URL(channel.href);
-    const lines = [data.message, 'Меня зовут ' + name.value.trim() + '.'];
-    if (contact.value.trim()) lines.push('Контакт для ответа – ' + contact.value.trim());
-    lines.push('Даю согласие на обработку данных заявки по условиям https://vettasite.ru/soglasie-zayavka.html');
-    const text = lines.join('\n\n');
-    preview.value = text;
-    result.hidden = false;
-    if (key === 'max') {
-      status.textContent = 'Скопируйте текст и вставьте его в чате MAX.';
-      navigator.clipboard?.writeText(text).then(() => {
-        status.textContent = 'Текст скопирован. Вставьте его в чате MAX и отправьте.';
-      }).catch(() => {});
-    } else {
-      target.searchParams.set('text', text);
-      status.textContent = 'Проверьте черновик и отправьте его в ' + channel.label + '.';
-    }
-    window.open(target.href, '_blank', 'noopener,noreferrer');
-  });
-  [name, contact, form.querySelector('fieldset'), document.getElementById('request-consent'), button]
-    .forEach(control => { control.disabled = false; });
-  refreshChoice();
-  trigger.addEventListener('click', () => dialog.showModal());
-  dialog.querySelector('.contact-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
 })();
 </script>
 </body>
