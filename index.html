@@ -815,7 +815,6 @@ section#services {
 <footer class="wrap"><span id="foot"></span><span></span><nav class="privacy-links" aria-label="Персональные данные">
   <a href="politika.html">Политика обработки персональных данных</a>
   <a href="soglasie-zayavka.html">Согласие на обработку заявки</a>
-  <a href="soglasie-analytics.html">Согласие на аналитику</a>
 </nav>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -989,7 +988,7 @@ moreCases.addEventListener('click', () => {
       localStorage.setItem(consentKey, choice);
     } catch {}
     panel.hidden = true;
-    document.querySelector('footer a[href="soglasie-analytics.html"]')?.focus();
+    document.querySelector('footer a[href="politika.html"]')?.focus({ preventScroll: true });
     if (choice === 'allow') startAnalytics();
     if (choice === 'deny' && started) location.reload();
   }
