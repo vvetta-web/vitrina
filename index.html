@@ -612,14 +612,8 @@ section#services {
     font: inherit;
   }
   .privacy-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-  .privacy-links a, .analytics-settings { color: inherit; text-decoration: underline; }
-  .analytics-settings {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    font: inherit;
-  }
+  .privacy-links a { color: inherit; text-decoration: underline; }
+  footer.wrap { padding-bottom: clamp(36px, 5vw, 72px); }
 </style>
 </head>
 <body>
@@ -709,7 +703,6 @@ section#services {
 <footer class="wrap"><span id="foot"></span><span></span><nav class="privacy-links" aria-label="Персональные данные">
   <a href="politika.html">Политика обработки персональных данных</a>
   <a href="soglasie-analytics.html">Согласие на аналитику</a>
-  <button type="button" class="analytics-settings" id="analytics-settings" hidden>Настройки аналитики</button>
 </nav>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -854,11 +847,15 @@ moreCases.addEventListener('click', () => {
 (() => {
   const consentKey = 'vettasite-analytics-choice-v1';
   const panel = document.getElementById('analytics-consent');
-  const settings = document.getElementById('analytics-settings');
   let choice;
   let started = false;
   try { choice = localStorage.getItem(consentKey); } catch {}
-  const requestedSettings = new URL(location.href).searchParams.get('analytics') === 'settings';
+  const url = new URL(location.href);
+  const requestedSettings = url.searchParams.get('analytics') === 'settings';
+  if (requestedSettings) {
+    url.searchParams.delete('analytics');
+    history.replaceState(null, '', url);
+  }
 
   function startAnalytics() {
     if (started) return;
@@ -880,16 +877,11 @@ moreCases.addEventListener('click', () => {
       localStorage.setItem(consentKey, choice);
     } catch {}
     panel.hidden = true;
-    settings.focus();
+    document.querySelector('footer a[href="soglasie-analytics.html"]')?.focus();
     if (choice === 'allow') startAnalytics();
     if (choice === 'deny' && started) location.reload();
   }
 
-  settings.hidden = false;
-  settings.addEventListener('click', () => {
-    panel.hidden = false;
-    panel.querySelector('button').focus();
-  });
   panel.querySelectorAll('[data-analytics-choice]').forEach(button => {
     button.addEventListener('click', () => finishChoice(button.dataset.analyticsChoice));
   });
