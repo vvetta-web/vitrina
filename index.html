@@ -622,13 +622,6 @@ section#services {
   }
 
 
-  .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin-top: 16px;
-  }
-  .hero-links a,
   .case-actions a { color: var(--accent); font-weight: 600; }
   .services-contact { margin-top: 24px; }
 
@@ -684,10 +677,6 @@ section#services {
       <span class="hello" id="hello"></span>
       <h1 id="h1" tabindex="-1"></h1>
       <p class="lead" id="lead"></p>
-      <div class="hero-links">
-        <a href="#services" id="hero-prices">Услуги и цены</a>
-        <a href="#works">Посмотреть работы</a>
-      </div>
       <div class="cta" data-cta></div>
       <div class="facts" id="facts"></div>
     </div>
@@ -829,10 +818,7 @@ section#services {
       </div>
     </article>`).join('') || '<p style="color:var(--ink-3)">Работы появятся здесь.</p>';
 
-  const services = D.services || [];
-  const startingPrice = services[0]?.price;
-  if (startingPrice?.startsWith('от ')) $('hero-prices').textContent = `Сайты ${startingPrice}`;
-  $('price').innerHTML = services.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.desc || '')}</p><span class="sum">${esc(s.price || 'по запросу')}</span></li>`).join('');
+  $('price').innerHTML = (D.services || []).map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.desc || '')}</p><span class="sum">${esc(s.price || 'по запросу')}</span></li>`).join('');
   $('steps').innerHTML = (D.steps || [
     ['Демо до оплаты', 'Собираю демо вашего сайта по карточке на Картах или вашему описанию.'],
     ['Правки словами', 'Говорите, что поменять, – меняю в тот же день.'],
