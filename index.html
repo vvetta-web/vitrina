@@ -485,9 +485,8 @@ section[id] { scroll-margin-top: 84px; }
   background: #f5eefb;
   line-height: 1.3;
 }
-.case-actions { display: flex; justify-content: center; margin-top: 26px; }
+.case-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin-top: 26px; }
 .case-actions .btn { border: 1px solid #d9cde8; }
-.case-actions:has(button[hidden]) { margin-top: 0; }
 .sr-only {
   position: absolute;
   width: 1px;
@@ -586,9 +585,9 @@ section#services {
 <style>
   .analytics-consent {
     position: fixed;
-    inset: auto 16px 16px;
+    inset: auto 16px 16px auto;
     z-index: 20;
-    max-width: 520px;
+    width: min(440px, calc(100% - 32px));
     max-height: calc(100dvh - 32px);
     overflow: auto;
     padding: 11px 14px;
@@ -597,6 +596,15 @@ section#services {
     background: #fff;
     color: #242032;
     box-shadow: 0 10px 32px #27183c22;
+  }
+  @media (max-width: 735px) {
+    .analytics-consent {
+      position: static;
+      width: auto;
+      max-height: none;
+      margin: 8px 16px 0;
+      box-shadow: none;
+    }
   }
   .analytics-consent[hidden] { display: none; }
   .analytics-consent h2 { font-size: 16px; margin: 0 0 4px; }
@@ -613,6 +621,16 @@ section#services {
     font: 600 13px/1.3 system-ui, sans-serif;
   }
 
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 16px;
+  }
+  .hero-links a,
+  .case-actions a { color: var(--accent); font-weight: 600; }
+  .services-contact { margin-top: 24px; }
 
   .privacy-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .privacy-links a { color: inherit; text-decoration: underline; }
@@ -650,12 +668,26 @@ section#services {
   </div>
 </header>
 
+<section class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-title" hidden>
+  <h2 id="analytics-title">Аналитика сайта</h2>
+  <p>С вашего согласия Яндекс Метрика использует cookie, а Вебвизор записывает действия на странице.</p>
+  <p><a href="politika.html">Политика данных</a> · <a href="soglasie-analytics.html">Согласие на аналитику</a></p>
+  <div>
+    <button type="button" data-analytics-choice="allow">Разрешить аналитику</button>
+    <button type="button" data-analytics-choice="deny">Отклонить</button>
+  </div>
+</section>
+
 <main class="wrap">
   <section class="hero" id="home"><div class="hero-ornament" aria-hidden="true"><i></i><i></i><i></i></div>
     <div>
       <span class="hello" id="hello"></span>
-      <h1 id="h1"></h1>
+      <h1 id="h1" tabindex="-1"></h1>
       <p class="lead" id="lead"></p>
+      <div class="hero-links">
+        <a href="#services" id="hero-prices">Услуги и цены</a>
+        <a href="#works">Посмотреть работы</a>
+      </div>
       <div class="cta" data-cta></div>
       <div class="facts" id="facts"></div>
     </div>
@@ -667,6 +699,7 @@ section#services {
     <div class="block-head reveal"><div><div class="eyebrow">Работы</div><h2>Сайты, которые я сделала</h2></div><p id="worksNote"></p></div>
     <div id="cases" class="case-stack"></div>
     <div class="case-actions">
+      <a href="#services">Услуги и цены</a>
       <button class="btn btn-ghost" id="more-cases" type="button" aria-controls="cases" hidden>Посмотреть больше <span aria-hidden="true">↓</span></button>
       <span class="sr-only" id="case-count" role="status"></span>
     </div>
@@ -675,7 +708,9 @@ section#services {
   <div class="section-trim trim-services" aria-hidden="true"><i></i><i></i><i></i></div>
 <section class="block" id="services"><div class="services-panel">
     <div class="block-head reveal"><div><div class="eyebrow">Услуги и цены</div><h2>Что могу сделать для вас</h2></div><p>Стоимость зависит от задачи и объёма работ.</p></div>
-    <ul class="price reveal" id="price"></ul></div>
+    <ul class="price reveal" id="price"></ul>
+    <div class="services-contact"><a class="btn btn-main" href="#write">Обсудить сайт</a></div>
+  </div>
   </section>
 
   <div class="section-trim trim-how" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -704,7 +739,7 @@ section#services {
 <div class="section-trim trim-contact" aria-hidden="true"><i></i><i></i><i></i></div>
 <section class="final final-invitation reveal" id="write" aria-labelledby="finalTitle">
   <h2 id="finalTitle">Есть идея для сайта?<br><span>Давайте обсудим проект</span></h2>
-  <p class="lead">Откройте мессенджер и дополните готовое сообщение деталями вашей задачи.</p>
+  <p class="lead">Расскажите в сообщении, чем занимаетесь и что клиенты должны делать на сайте – например, звонить, записываться или оставлять заявку.</p>
   <div class="cta" data-cta data-contact-channels aria-label="Связаться в мессенджере"></div>
 </section>
 </main>
@@ -794,7 +829,10 @@ section#services {
       </div>
     </article>`).join('') || '<p style="color:var(--ink-3)">Работы появятся здесь.</p>';
 
-  $('price').innerHTML = (D.services || []).map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.desc || '')}</p><span class="sum">${esc(s.price || 'по запросу')}</span></li>`).join('');
+  const services = D.services || [];
+  const startingPrice = services[0]?.price;
+  if (startingPrice?.startsWith('от ')) $('hero-prices').textContent = `Сайты ${startingPrice}`;
+  $('price').innerHTML = services.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.desc || '')}</p><span class="sum">${esc(s.price || 'по запросу')}</span></li>`).join('');
   $('steps').innerHTML = (D.steps || [
     ['Демо до оплаты', 'Собираю демо вашего сайта по карточке на Картах или вашему описанию.'],
     ['Правки словами', 'Говорите, что поменять, – меняю в тот же день.'],
@@ -843,15 +881,6 @@ moreCases.addEventListener('click', () => {
 });
 </script>
 
-<section class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-title" hidden>
-  <h2 id="analytics-title">Аналитика сайта</h2>
-  <p>Яндекс Метрика использует cookie, а Вебвизор записывает действия на странице.</p>
-  <p><a href="politika.html">Политика данных</a> · <a href="soglasie-analytics.html">Согласие на аналитику</a></p>
-  <div>
-    <button type="button" data-analytics-choice="allow">Разрешить аналитику</button>
-    <button type="button" data-analytics-choice="deny">Отклонить</button>
-  </div>
-</section>
 <script>
 (() => {
   const consentKey = 'vettasite-analytics-choice-v1';
@@ -886,7 +915,10 @@ moreCases.addEventListener('click', () => {
       localStorage.setItem(consentKey, choice);
     } catch {}
     panel.hidden = true;
-    document.querySelector('footer a[href="politika.html"]')?.focus({ preventScroll: true });
+    const focusTarget = requestedSettings
+      ? document.querySelector('footer a[href="politika.html"]')
+      : document.getElementById('h1');
+    focusTarget?.focus({ preventScroll: true });
     if (choice === 'allow') startAnalytics();
     if (choice === 'deny' && started) location.reload();
   }
